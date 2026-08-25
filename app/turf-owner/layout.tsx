@@ -18,7 +18,7 @@ export default async function TurfOwnerLayout({
         </h1>
         <p className="mt-3 text-ink/70">
           {session?.user
-            ? "Ye account kisi turf se linked nahi hai. Agar aapka turf listed hai, Malhar Sports se apna email/phone confirm karwao."
+            ? "Ye account kisi turf se linked nahi hai. Agar tumhara turf listed hai, Malhar Sports se apna email/phone confirm karwao."
             : "Sirf turf owners ke liye — pehle sign in karo (wahi email/phone jo Malhar Sports ko diya tha)."}
         </p>
         <div className="mt-6 flex justify-center">

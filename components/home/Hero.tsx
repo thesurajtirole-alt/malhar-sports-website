@@ -56,7 +56,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-4 max-w-xl text-lg text-paper/70"
         >
-          Apna sport choose karo, hum dikhate hai kya kaam ka hai — bina kisi
+          Apna sport choose karo, hum dikhate hain kya kaam ka hai — bina kisi
           bakwaas ke.
         </motion.p>
 

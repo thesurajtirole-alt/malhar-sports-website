@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -13,18 +13,6 @@ import { AuthSync } from "@/components/auth/AuthSync";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { business } from "@/lib/business";
 import { getLocalBusinessSchema } from "@/lib/schema";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
@@ -77,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`h-full antialiased`}
     >
       <head>
         {/* General Sans — Fontshare (not on Google Fonts), used as --font-display */}

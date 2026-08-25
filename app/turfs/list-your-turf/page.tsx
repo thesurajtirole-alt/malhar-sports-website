@@ -75,7 +75,7 @@ export default function ListYourTurfPage() {
             <code className="rounded bg-surface px-1.5 py-0.5">
               /turf-owner
             </code>{" "}
-            pe jaake dekh sakta hai (status pending dikhega jab tak approve
+            pe jaake dekh sakte ho (status pending dikhega jab tak approve
             nahi hota).
           </p>
         </div>

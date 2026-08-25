@@ -5,6 +5,10 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { BackgroundEffects } from "@/components/ui/BackgroundEffects";
 import { RevealOnScroll, StaggerGroup, StaggerItem } from "@/components/ui/RevealOnScroll";
 
+// Academies/grounds are editable live via /admin/academies — must
+// render fresh, not a build-time snapshot.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Indore Sports Academies & Grounds Directory",
   description:
@@ -126,8 +130,8 @@ export default async function IndoreAcademiesPage() {
               Apni Academy List Karwana Chahte Ho?
             </p>
             <p className="mt-2 text-ink/70">
-              Agar aap Indore mein sports academy ya ground chalate hai, humein
-              WhatsApp karo — free mein list kar dete hai.
+              Agar tum Indore mein sports academy ya ground chalate ho, humein
+              WhatsApp karo — free mein list kar denge.
             </p>
             <a
               href={business.whatsappLink}

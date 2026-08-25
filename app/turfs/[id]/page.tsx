@@ -6,6 +6,10 @@ import { BackgroundEffects } from "@/components/ui/BackgroundEffects";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { TurfBookingWidget } from "@/components/turf/TurfBookingWidget";
 
+// Live turf data (price/hours/approval can change anytime via admin
+// or the owner dashboard) — must render fresh on every request.
+export const dynamic = "force-dynamic";
+
 interface Turf {
   id: string;
   name: string;

@@ -28,7 +28,7 @@ export interface PersonalityResult {
 export const quizQuestions: QuizQuestion[] = [
   {
     id: "frequency",
-    question: "Sport khelta/kheleti kitni baar hai?",
+    question: "Sport khelte/kheleti kitni baar ho?",
     options: [
       {
         text: "Bas weekend pe, mood aaye toh",
@@ -51,7 +51,7 @@ export const quizQuestions: QuizQuestion[] = [
   },
   {
     id: "gear",
-    question: "Naya sports gear kab kharidta/kharidti hai?",
+    question: "Naya sports gear kab kharidte/kharidti ho?",
     options: [
       { text: "Jab purana bilkul toot jaaye", points: { "weekend-warrior": 2 } },
       { text: "Performance improve karne ke liye, regularly research karke", points: { "daily-grinder": 2 } },

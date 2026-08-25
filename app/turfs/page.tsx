@@ -4,6 +4,12 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { BackgroundEffects } from "@/components/ui/BackgroundEffects";
 import { RevealOnScroll, StaggerGroup, StaggerItem } from "@/components/ui/RevealOnScroll";
 
+// This page reads live turf listings from Supabase (admin can add,
+// approve, or hide turfs at any time without a redeploy). Without this,
+// Next.js would statically freeze the page at build/deploy time and
+// serve stale listings until the next deploy.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Turf Booking Indore — Slots Book Karo",
   description:

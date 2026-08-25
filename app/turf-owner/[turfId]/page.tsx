@@ -4,6 +4,10 @@ import { ownsTurf } from "@/lib/turf-owner";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { TurfOwnerDetail } from "@/components/turf-owner/TurfOwnerDetail";
 
+// Reads live booking/turf data per signed-in owner — must never be
+// statically cached across different owners or after edits.
+export const dynamic = "force-dynamic";
+
 export default async function TurfOwnerTurfPage({
   params,
 }: {

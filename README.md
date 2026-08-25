@@ -318,3 +318,18 @@ Went through every file containing informal "tu/tera/teri/tere/tujhe/tune" and c
 **Real bug, my mistake:** `components/home/NewArrivals.tsx` used a Supabase relational-embed query (`categories(name)`) to pull the category name in one query. That syntax depends on Supabase's API layer already recognizing the `products → categories` foreign key — which can lag right after a migration adds a new relationship (exactly the situation right after running `supabase-setup-v5.sql`). Worse, the code only read `data` from the response and never checked `error`, so when the embed failed, it failed **completely silently** — no error anywhere, the section just never rendered.
 
 **Fixed** by switching to two plain, independent queries (fetch products, fetch categories, join them in JavaScript) instead of relying on the embed — this has no dependency on API-layer relationship caching. Also added `console.error` logging on both queries, so if something like this happens again, it'll show up in Vercel's function logs instead of failing invisibly.
+
+## Bugfix — deleted/edited content still showing on the site (stale pages)
+
+**Real bug, same family as the New Arrivals silent-failure fix.** Several pages that read live data from Supabase — the homepage, `/turfs`, `/turfs/[id]`, `/indore/academies`, `/turf-owner`, `/turf-owner/[turfId]` — had no explicit rendering mode set. Next.js defaults to statically freezing a page at build/deploy time whenever it can't detect a reason not to, and a direct Supabase client call doesn't give it that signal the way `fetch()` does. Result: the page rendered once at deploy time and kept serving that frozen snapshot to everyone, regardless of what changed in the database afterward — so deleting a product, approving a turf, or editing an academy listing wouldn't show up until the *next* deploy.
+
+**Fixed** by adding `export const dynamic = "force-dynamic";` to all 6 affected pages — confirmed in the build output that each one switched from `○` (Static) to `ƒ` (Dynamic). Every admin/owner action now reflects on the live site immediately, no redeploy needed.
+
+## Grammar audit — "tum" register consistency + agreement errors
+
+Went back through the site specifically hunting for two categories of error the literal "tu" word-search couldn't catch:
+
+1. **Hidden tu-register verbs** — Hindi commonly drops the pronoun, so a sentence like "Sport khelta hai?" carries the informal "tu" register in its verb conjugation alone, with no "tu" word to find via search. Found and fixed several of these across the quiz questions, forms, and page copy (e.g. "khelta/kheleti...hai" → "khelte/kheleti...ho", "sakta hai" → "sakte ho" in multiple places, a leftover "sake" that should've been "sako").
+2. **Number/register agreement errors** — "hum" (we) always requires "hain", never "hai" — found and fixed one in the Hero's main subtext (one of the most visible lines on the whole site) and one in the About page. Also fixed one place mixing formal "aap" with casual "tum"-register imperatives in the same sentence (Indore academies CTA, turf-owner layout) — picked "tum" for consistency with the rest of the site.
+
+**Honest scope note:** this was a targeted, careful pass through the highest-visibility content (Hero, quiz, calculators, forms, About, Store, turf pages, daily-content data) — not a mechanical find-and-replace, each fix was verified in context. It is not a claim that literally every sentence in all 8 blog articles and every corner of the site has been re-verified word-by-word; if you spot another one, flag it and it's a quick fix.

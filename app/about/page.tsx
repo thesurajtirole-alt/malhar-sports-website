@@ -43,7 +43,7 @@ export default function AboutPage() {
             </p>
             <p>
               Chahe tum apna pehla cricket kit khareed rahe ho, ya running shoes
-              jo tumhare pronation ke hisaab se fit ho — hum samajhte hai ki sahi
+              jo tumhare pronation ke hisaab se fit ho — hum samajhte hain ki sahi
               gear se farak padta hai. Isliye har customer se time lekar baat
               karte hai, sirf bechne ke liye nahi.
             </p>
@@ -54,7 +54,7 @@ export default function AboutPage() {
             </p>
             <p>
               Ye website bhi isi soch ka extension hai — jaha aake tum sirf
-              shopping nahi, kuch seekh bhi sake, khel bhi sake.
+              shopping nahi, kuch seekh bhi sako, khel bhi sako.
             </p>
           </div>
         </RevealOnScroll>

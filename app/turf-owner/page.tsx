@@ -3,6 +3,10 @@ import { auth } from "@/auth";
 import { getOwnedTurfIds } from "@/lib/turf-owner";
 import { supabase } from "@/lib/supabase";
 
+// Reads live booking/turf data per signed-in owner — must never be
+// statically cached across different owners or after edits.
+export const dynamic = "force-dynamic";
+
 export default async function TurfOwnerDashboard() {
   const session = await auth();
   const ownedTurfIds = await getOwnedTurfIds(session);

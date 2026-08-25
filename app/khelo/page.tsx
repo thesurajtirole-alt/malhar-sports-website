@@ -27,7 +27,7 @@ const games = [
     href: "/khelo/guess-the-player",
     emoji: "🕵️",
     title: "Guess The Player",
-    desc: "3 clues, ek legend. Bata sakta hai kaun hai?",
+    desc: "3 clues, ek legend. Bata sakte ho kaun hai?",
   },
   {
     href: "/khelo/sports-fact",

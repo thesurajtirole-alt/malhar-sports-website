@@ -19,7 +19,7 @@ export interface GuessThePlayer {
 
 export const guessThePlayerPool: GuessThePlayer[] = [
   {
-    clue1: "Isne international cricket mein sabse zyada runs banaye hai.",
+    clue1: "Isne international cricket mein sabse zyada runs banaye hain.",
     clue2: "Mumbai se hai, aur 100 international centuries ka record iske naam hai.",
     clue3: "Fans use pyaar se 'Cricket Ka Bhagwan' bulate hai.",
     answer: "Sachin Tendulkar",
