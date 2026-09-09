@@ -25,9 +25,9 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-  if (file.size > 5 * 1024 * 1024) {
+  if (file.size > 4 * 1024 * 1024) {
     return NextResponse.json(
-      { error: "Image too large (max 5MB)" },
+      { error: "Image bahut badi hai (max 4MB). Chhoti size ki photo try karo." },
       { status: 400 }
     );
   }

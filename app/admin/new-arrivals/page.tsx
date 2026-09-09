@@ -56,6 +56,19 @@ export default function NewArrivalsAdminPage() {
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    // Check size in the browser BEFORE sending anything — Vercel's
+    // platform rejects request bodies over ~4.5MB at the infrastructure
+    // level, before our own code ever runs, and that rejection comes
+    // back as plain text (not JSON), which used to crash this form with
+    // a confusing "Unexpected token" error instead of a clear message.
+    // Catching it here means large files never even hit the network.
+    if (file.size > 4 * 1024 * 1024) {
+      setError("Image bahut badi hai (max 4MB). Chhoti size ki photo try karo.");
+      e.target.value = "";
+      return;
+    }
+
     setUploading(true);
     setError(null);
     const formData = new FormData();
@@ -65,9 +78,21 @@ export default function NewArrivalsAdminPage() {
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+
+      let data: { url?: string; error?: string };
+      try {
+        data = await res.json();
+      } catch {
+        // Server (or the platform in front of it) returned something
+        // that isn't JSON at all — show a plain, honest message instead
+        // of letting the JSON parser's own error message leak through.
+        throw new Error(
+          "Upload fail hua — photo bahut badi ho sakti hai ya server busy hai. Dobara try karo."
+        );
+      }
+
       if (!res.ok) throw new Error(data.error ?? "Upload failed");
-      setImageUrl(data.url);
+      setImageUrl(data.url ?? "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
@@ -192,7 +217,7 @@ export default function NewArrivalsAdminPage() {
         />
         <div className="sm:col-span-2">
           <label className="block text-sm font-medium text-ink/70">
-            Photo
+            Photo <span className="font-normal text-ink/40">(max 4MB)</span>
           </label>
           <input
             type="file"
@@ -200,6 +225,10 @@ export default function NewArrivalsAdminPage() {
             onChange={handleImageUpload}
             className="mt-1 text-sm"
           />
+          <p className="mt-1 text-xs text-ink/40">
+            AI se banayi ya phone se lambi photo bhejne se pehle compress
+            kar lena — bahut badi image upload nahi hogi.
+          </p>
           {uploading && <p className="mt-1 text-sm text-ink/50">Uploading...</p>}
           {imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element

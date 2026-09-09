@@ -333,3 +333,13 @@ Went back through the site specifically hunting for two categories of error the 
 2. **Number/register agreement errors** — "hum" (we) always requires "hain", never "hai" — found and fixed one in the Hero's main subtext (one of the most visible lines on the whole site) and one in the About page. Also fixed one place mixing formal "aap" with casual "tum"-register imperatives in the same sentence (Indore academies CTA, turf-owner layout) — picked "tum" for consistency with the rest of the site.
 
 **Honest scope note:** this was a targeted, careful pass through the highest-visibility content (Hero, quiz, calculators, forms, About, Store, turf pages, daily-content data) — not a mechanical find-and-replace, each fix was verified in context. It is not a claim that literally every sentence in all 8 blog articles and every corner of the site has been re-verified word-by-word; if you spot another one, flag it and it's a quick fix.
+
+## Bugfix — confusing "Unexpected token" error on photo upload
+
+**Real bug, root cause was a platform limit, not your file.** Vercel rejects any request body over ~4.5MB at the infrastructure level, before the app's own code even runs — and that rejection comes back as plain text ("Request Entity Too Large"), not JSON. The admin form only knew how to expect JSON, so trying to read that plain-text rejection as JSON crashed with a cryptic "Unexpected token 'R'..." instead of a real error message. The AI-generated photo you tried to upload was simply larger than that limit.
+
+**Fixed three ways:**
+1. Added a client-side size check in the browser, before anything is sent — an oversized file now never leaves your computer, and you get an immediate, clear message ("Image bahut badi hai (max 4MB)") instead of a failed network request.
+2. Lowered the server-side limit to 4MB (from 5MB) — safely under Vercel's ~4.5MB platform cap, so the two checks agree with each other.
+3. Wrapped the response-reading code so that even if something unexpected comes back that isn't JSON, it shows a plain, honest fallback message instead of leaking a raw parsing error.
+4. Added a visible "(max 4MB)" hint right on the Photo field, plus a note about compressing AI-generated or phone photos first — so this is clear upfront instead of only after hitting the error.
