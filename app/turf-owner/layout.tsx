@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { getOwnedTurfIds } from "@/lib/turf-owner";
 import { AuthButton } from "@/components/auth/AuthButton";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function TurfOwnerLayout({
   children,

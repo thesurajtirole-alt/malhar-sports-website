@@ -5,6 +5,7 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { BackgroundEffects } from "@/components/ui/BackgroundEffects";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { TurfBookingWidget } from "@/components/turf/TurfBookingWidget";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 // Live turf data (price/hours/approval can change anytime via admin
 // or the owner dashboard) — must render fresh on every request.
@@ -63,6 +64,18 @@ export default async function TurfDetailPage({
   return (
     <div className="relative overflow-hidden">
       <BackgroundEffects variant="aurora-soft" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            getBreadcrumbSchema([
+              { name: "Home", url: "/" },
+              { name: "Turf Book Karo", url: "/turfs" },
+              { name: turf.name, url: `/turfs/${turf.id}` },
+            ])
+          ),
+        }}
+      />
       <div className="relative mx-auto max-w-3xl px-4 py-16 md:px-6">
         <RevealOnScroll>
           {turf.image_url && (

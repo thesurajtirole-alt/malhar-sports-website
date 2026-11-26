@@ -56,3 +56,22 @@ export function getFAQSchema(
     })),
   };
 }
+
+/**
+ * Breadcrumb structured data — lets Google show a "Home > Blog > Article"
+ * trail in search results instead of the raw URL. Pass items in order
+ * from home to the current page; `url` is the path only (e.g.
+ * "/blog/some-article") — this prefixes it with the site URL.
+ */
+export function getBreadcrumbSchema(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${business.siteUrl}${item.url}`,
+    })),
+  };
+}

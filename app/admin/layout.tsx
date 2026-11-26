@@ -1,7 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { isAdminSession } from "@/lib/admin";
 import { AuthButton } from "@/components/auth/AuthButton";
+
+// robots.txt only asks crawlers to stay away; this noindex tag is the
+// real guarantee that these pages never get indexed.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const adminLinks = [
   { href: "/admin", label: "Dashboard" },

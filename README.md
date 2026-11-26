@@ -343,3 +343,19 @@ Went back through the site specifically hunting for two categories of error the 
 2. Lowered the server-side limit to 4MB (from 5MB) — safely under Vercel's ~4.5MB platform cap, so the two checks agree with each other.
 3. Wrapped the response-reading code so that even if something unexpected comes back that isn't JSON, it shows a plain, honest fallback message instead of leaking a raw parsing error.
 4. Added a visible "(max 4MB)" hint right on the Photo field, plus a note about compressing AI-generated or phone photos first — so this is clear upfront instead of only after hitting the error.
+
+## v20.2 — font regression fix + SEO audit
+
+### Regression introduced in v20.0 and v20.1 (fixed here)
+`app/layout.tsx` shipped in v20.0 and v20.1 with the `next/font` imports stripped out, so the live site silently fell back to system fonts for body text (Plus Jakarta Sans) and numbers (Space Grotesk). Cause: the build sandbox can't reach Google Fonts, so test builds temporarily remove those imports; in the v20.0 round two test builds ran back-to-back without restoring in between, so the second "backup" was the already-stripped file. v20.2 restores the layout from v19.1 (the last good version; diff confirmed only the font lines differed). Test builds are now run in a separate throwaway copy so the real `layout.tsx` is never modified, and packaging aborts if the font import is missing.
+
+### SEO audit — gaps found and fixed
+- `robots.txt` now also disallows `/admin` and `/turf-owner` (previously only `/api/`).
+- `/admin` and `/turf-owner` now send `noindex, nofollow` (verified against a running server) — robots.txt is only a request to crawlers; this is the actual guarantee.
+- `/turfs/list-your-turf` had no title/description; added via `app/turfs/list-your-turf/layout.tsx` (the page is a client component, so metadata must live in a server layout).
+- Breadcrumb (`BreadcrumbList`) schema added via `getBreadcrumbSchema()` in `lib/schema.ts`, applied to all blog articles and individual turf pages.
+
+### Still not done
+- Breadcrumb schema is only on blog articles and turf pages — not on calculators, Khelo games, Sports Hub, Indore directory.
+- Individual turf pages have breadcrumbs but no business-type schema of their own.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` and `GOOGLE_SITE_VERIFICATION` still unset (no analytics data, Search Console not verified).

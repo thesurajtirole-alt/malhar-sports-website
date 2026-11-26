@@ -9,7 +9,7 @@ import {
   extractFAQs,
 } from "@/lib/blog";
 import { mdxComponents } from "@/components/blog/mdx-components";
-import { getFAQSchema } from "@/lib/schema";
+import { getFAQSchema, getBreadcrumbSchema } from "@/lib/schema";
 import { business } from "@/lib/business";
 import { BackgroundEffects } from "@/components/ui/BackgroundEffects";
 
@@ -66,6 +66,18 @@ export default async function BlogPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            getBreadcrumbSchema([
+              { name: "Home", url: "/" },
+              { name: "Sports Gyaan", url: "/blog" },
+              { name: post.frontmatter.title, url: `/blog/${slug}` },
+            ])
+          ),
+        }}
       />
       {faqSchema && (
         <script
